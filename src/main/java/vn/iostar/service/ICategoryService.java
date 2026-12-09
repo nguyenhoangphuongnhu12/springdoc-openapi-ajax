@@ -22,4 +22,5 @@ public interface ICategoryService {
     <S extends Category> S save(S entity);
     Page<Category> findByCategoryNameContaining(String name, Pageable pageable);
     List<Category> findByCategoryNameContaining(String name);
+    org.springframework.data.domain.Page<Category> searchCategories(String keyword, org.springframework.data.domain.Pageable pageable);
 }

@@ -14,6 +14,7 @@ import vn.iostar.repository.CategoryRepository;
 
 @Service
 public class CategoryServiceImpl implements ICategoryService {
+
     @Autowired
     CategoryRepository categoryRepository;
 
@@ -28,7 +29,7 @@ public class CategoryServiceImpl implements ICategoryService {
         } else {
             Optional<Category> opt = findById(entity.getCategoryId());
             if (opt.isPresent()) {
-                if (StringUtils.isEmpty(entity.getIcon())) {
+                if (!StringUtils.hasText(entity.getIcon())) {
                     entity.setIcon(opt.get().getIcon());
                 } else {
                     entity.setIcon(entity.getIcon());
@@ -96,5 +97,13 @@ public class CategoryServiceImpl implements ICategoryService {
     @Override
     public Page<Category> findByCategoryNameContaining(String name, Pageable pageable) {
         return categoryRepository.findByCategoryNameContaining(name, pageable);
+    }
+
+    @Override
+    public Page<Category> searchCategories(String keyword, Pageable pageable) {
+        if (keyword == null || keyword.trim().isEmpty()) {
+            return categoryRepository.findAll(pageable);
+        }
+        return categoryRepository.findByCategoryNameContainingIgnoreCase(keyword.trim(), pageable);
     }
 }
